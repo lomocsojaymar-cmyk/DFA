@@ -1,0 +1,81 @@
+/* Philippine flag artwork and distinct named themes. */
+:root{--theme-bg:#f6f8fc;--theme-ink:#172e4b;--theme-muted:#455b73;--theme-surface:#fff;--theme-line:#d4dfeb;--theme-accent:#164e91;--theme-accent-strong:#123f78;--theme-soft:#eaf2fc;--theme-nav:#fff;--theme-banner-start:#123d75;--theme-banner-end:#1b57a1;--theme-banner-text:#e0ecff;--theme-heading:#17365c;--theme-watermark:.9;--theme-shadow:0 10px 30px #1234550d}
+html[data-theme="islands"]{--theme-bg:#f1f8f8;--theme-ink:#143c45;--theme-muted:#385b63;--theme-line:#b9d6d8;--theme-accent:#075d6b;--theme-accent-strong:#064c58;--theme-soft:#e3f4f3;--theme-banner-start:#085560;--theme-banner-end:#087d86;--theme-banner-text:#e6fbf8;--theme-heading:#124a55;--theme-shadow:0 10px 30px #075d6b15}
+html[data-theme="sunrise"]{--theme-bg:#fbf8f1;--theme-ink:#3c302c;--theme-muted:#63534c;--theme-line:#ded2bd;--theme-accent:#893e37;--theme-accent-strong:#713029;--theme-soft:#f9ece5;--theme-banner-start:#6f3335;--theme-banner-end:#a3513e;--theme-banner-text:#fff3e5;--theme-heading:#713c34;--theme-shadow:0 10px 30px #71302915}
+html[data-theme="night"]{color-scheme:dark;--theme-bg:#111c2b;--theme-ink:#ecf4ff;--theme-muted:#bfcee0;--theme-surface:#1b2b3d;--theme-line:#63758c;--theme-accent:#91c4ff;--theme-accent-strong:#a9d2ff;--theme-soft:#223d57;--theme-nav:#1b2b3d;--theme-banner-start:#162941;--theme-banner-end:#243c60;--theme-banner-text:#e5f0ff;--theme-heading:#f1f6ff;--theme-watermark:.25;--theme-shadow:0 10px 30px #0005}
+body{background-color:var(--theme-bg);color:var(--theme-ink)}
+main{background-color:var(--theme-bg);background-image:linear-gradient(180deg,transparent 0%,var(--theme-bg) 590px),url('assets/philippine-flag-watermark.svg');background-position:top center;background-size:100% 660px;background-repeat:no-repeat}
+.page-home,.interior{position:relative}
+.agency-banner{background:linear-gradient(115deg,var(--theme-banner-start),var(--theme-banner-end))}
+.republic,.agency-address{color:var(--theme-banner-text)}
+.main-navigation{background:var(--theme-nav);border-color:var(--theme-line)}
+#navigation-links a,#navigation-links a:first-child,.mobile-nav-title{color:var(--theme-ink)}
+#navigation-links a:hover{background:var(--theme-soft);color:var(--theme-accent-strong)}
+#navigation-links a[aria-current=page]{background:var(--theme-soft);color:var(--theme-accent-strong);box-shadow:inset 0 -3px 0 var(--theme-accent)}
+.page-heading .office,.service-action,.contact-cell .email{color:var(--theme-accent)}
+.page-heading h1,.interior-header h1{color:var(--theme-heading)}
+.page-heading p:last-child,.interior-header p,.service-link p,.contact-cell p,.preparation-bar p,.sidebar p,.office-card p,.footer-grid p,.footer-bottom,.footnote,.result-count,.security-note p{color:var(--theme-muted)}
+.service-link,.panel,.office-card,.contact-cell,.contact-cell+.contact-cell,.faq-list details,.site-footer,.choice-button,.manage-item,.display-trigger,dialog{background:var(--theme-surface);border-color:var(--theme-line);color:var(--theme-ink)}
+.service-link,.panel,.office-card,.contact-cell,.contact-cell+.contact-cell{box-shadow:var(--theme-shadow)}
+.service-link h2,.contact-cell h3,.section-header h2,.preparation-bar h2,.panel-title,.sidebar h2,.checklist-title,.office-card h2,.faq-list summary,.page-link-card h2,.manage-item strong,dialog h2{color:var(--theme-heading)}
+.service-link>svg,.contact-cell>svg,.office-card-top>svg,.footer-reminder>svg,.choice-button svg,.interior-header>svg{background:var(--theme-soft);color:var(--theme-accent);--icon-bg:var(--theme-soft)}
+.service-link:first-child,.service-link:first-child:hover{background:var(--theme-accent-strong);border-color:var(--theme-accent-strong);color:white}
+.service-link:first-child h2,.service-link:first-child p,.service-link:first-child .service-action{color:#fff}
+.service-link:first-child>svg,.service-link:first-child:hover>svg{background:#ffffff20;color:#fff;--icon-bg:var(--theme-accent-strong)}
+.service-link:hover{background:var(--theme-soft);border-color:var(--theme-accent)}
+.service-link:first-child:hover{filter:brightness(.93)}
+.service-action{border-color:var(--theme-line)}
+.notice,.preparation-bar,.office-detail,.summary-box,.progress-row,.agreement,.page-link-card,.empty-state{background:var(--theme-soft);border-color:var(--theme-line);color:var(--theme-ink)}
+.notice h2,.notice h3,.notice>svg,.notice p,.preparation-bar h2,.preparation-bar p,.security-note p,.office-detail p,.summary-box dt,.summary-box dd,.page-link-card p{color:var(--theme-ink)}
+.notice{border-left-color:var(--theme-accent)}
+.panel-title,.faq-list details[open] summary,.step-item.active{background:var(--theme-soft);border-color:var(--theme-line);color:var(--theme-heading)}
+.step-item,.steps-strip,.checklist-tabs button,.field input,.field select,.text-size-options label{background:var(--theme-surface);color:var(--theme-ink);border-color:var(--theme-line)}
+.checklist-tabs button[aria-pressed=true],.step-item.active span{background:var(--theme-accent-strong);color:#fff;border-color:var(--theme-accent-strong)}
+.field>span,.field small,.field .required-label,.small-label,.choice-button small,.contrast-option small,.manage-item span,.office-card-top span{color:var(--theme-muted)}
+.field input:focus,.field select:focus{border-color:var(--theme-accent)}
+.button-primary{background:var(--theme-accent-strong);color:#fff}
+.button-primary:hover{background:var(--theme-accent)}
+.button-outline,.display-trigger{background:var(--theme-surface);border-color:var(--theme-line);color:var(--theme-accent-strong)}
+.button-outline:hover,.display-trigger:hover{background:var(--theme-soft)}
+.phone-link,.footer-links a,.footer-reminder a,.office-card>a,.faq-list summary:after{color:var(--theme-accent-strong)}
+.site-footer{border-color:var(--theme-line)}
+.footer-bottom,.footer-grid h2,.footer-grid h2 span{border-color:var(--theme-line);color:var(--theme-ink)}
+.faq-list details>p,.intro-copy,.term-list,.ready-list,.panel-body>p{color:var(--theme-muted)}
+.prototype-strip{background:var(--theme-soft);color:var(--theme-ink)}
+.prototype-strip strong{color:var(--theme-accent-strong)}
+.footer-reminder>svg{color:var(--theme-accent)}
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.theme-choice{display:flex;align-items:center;gap:12px;min-height:64px;padding:11px;border:1px solid var(--theme-line);border-radius:11px;background:var(--theme-surface);color:var(--theme-ink);cursor:pointer}
+.theme-choice:has(input:checked){outline:3px solid var(--theme-accent);outline-offset:1px;background:var(--theme-soft)}
+.theme-choice input{width:20px;height:20px;accent-color:var(--theme-accent);flex-shrink:0}
+.theme-choice span:last-child{font-weight:650;font-size:.9375rem}
+.theme-swatch{width:35px;height:35px;border-radius:9px;flex-shrink:0;border:1px solid #0002}
+.theme-swatch.republic{background:linear-gradient(135deg,#164e91 0 50%,#c53b45 50%)}
+.theme-swatch.islands{background:linear-gradient(135deg,#086877 0 50%,#77c2bb 50%)}
+.theme-swatch.sunrise{background:linear-gradient(135deg,#833a37 0 50%,#e4b862 50%)}
+.theme-swatch.night{background:linear-gradient(135deg,#12233d 0 50%,#8dbef3 50%)}
+html[data-theme="night"] :is(.prototype-strip a,.text-button,.footer-reminder a,.phone-link,.contact-cell .email,.office-card>a,.faq-list summary:after){color:#b5d8ff}
+html[data-theme="night"] .notice.warning{background:#3c3226;border-color:#a48245}
+html[data-theme="night"] .notice.warning :is(h2,p,svg){color:#fff0ce}
+html[data-theme="night"] .service-link:first-child{background:#274c7c;border-color:#718eb5}
+html[data-theme="night"] .service-link:first-child:hover{background:#315d96}
+html[data-theme="night"] .button-primary{background:#386da7;color:white}
+html[data-theme="night"] .button-primary:hover{background:#4782c0}
+html[data-theme="night"] .text-size-options label:has(input:checked){color:#fff;background:#274c7c}
+html[data-theme="night"] .field input::placeholder{color:#c2d0df}
+html[data-theme="night"] main{background-image:linear-gradient(180deg,#111c2bcc 0%,#111c2b 590px),url('assets/philippine-flag-watermark.svg')}
+html[data-theme="night"] .footer-bottom{border-color:#63758c}
+html[data-contrast="high"] body,html[data-contrast="high"] main{background:white;background-image:none;color:#111}
+html[data-contrast="high"] .agency-banner{background:#073f83}
+html[data-contrast="high"] .service-link:first-child{background:#073f83;color:#fff}
+html[data-contrast="high"] .service-link:first-child :is(h2,p,.service-action){color:#fff}
+html[data-contrast="high"] :is(.main-navigation,.site-footer,.service-link,.panel,.office-card,.contact-cell,.contact-cell+.contact-cell,.faq-list details,.button-outline,.field input,.field select,.theme-choice){background:#fff;color:#111;border-color:#333;box-shadow:none}
+html[data-contrast="high"] :is(.page-heading h1,.page-heading p,.interior-header h1,.interior-header p,.service-link h2,.service-link p,.service-action,.section-header h2,.contact-cell h3,.contact-cell p,.panel-title,.sidebar h2,.office-card h2,.office-card p,.faq-list summary,.faq-list details>p,.footer-grid h2,.footer-grid p,.footer-bottom,.footer-links a){color:#111}
+html[data-contrast="high"] #navigation-links a{color:#111}
+html[data-contrast="high"] #navigation-links a[aria-current=page]{background:#073f83;color:white;box-shadow:none}
+html[data-contrast="high"] .button-primary{background:#073f83;color:#fff}
+html[data-contrast="high"] .theme-choice:has(input:checked){outline-color:#073f83}
+@media(max-width:520px){.theme-options{grid-template-columns:minmax(0,1fr)}main{background-size:auto 550px}}
+@media(prefers-reduced-motion:reduce){.service-link:hover{transform:none}}
+@media(forced-colors:active){main{background-image:none}.theme-swatch{border:2px solid ButtonText}.theme-choice:has(input:checked){outline:2px solid Highlight}}
+@media print{main{background-image:none}body{background:white}}

@@ -38,6 +38,8 @@ npm.cmd run check
 
 The presentation uses a compact agency header, light page backgrounds, a prominent blue booking card, consistent icon containers, refined spacing, and rounded content panels. Forms, search results, FAQs, contact cards, and dialogs share the same visual system. Mobile layouts adapt to narrow screens, and the display preferences, focus indicators, form validation, and existing service routes remain available. `dist/modern.css` contains these presentation changes, including high-contrast, forced-color, and reduced-motion adaptations.
 
+The page now includes a subtle Philippine flag illustration behind the main content. Display options offer four saved color themes: Republic, Islands, Sunrise, and Night. The text-size and higher-contrast settings work with every theme. `dist/themes.css` holds the theme palettes and `dist/assets/philippine-flag-watermark.svg` contains the scalable flag artwork.
+
 ## Limitations
 
 There is no DFA backend integration, live appointment inventory, identity collection, or payment processing. Actual applications, appointment lookup, and payments happen on the official DFA site. Checklists are planning aids, not exhaustive document requirement lists. Application preparation state remains in page memory and resets on reload. Only text-size and contrast preferences are saved in local storage; the Display options dialog can reset them. Denied or corrupted browser storage does not prevent using the controls.
