@@ -18,9 +18,9 @@ npm.cmd run check
 
 ## Familiar design retained
 
-- Gray navigation with the original six menu labels.
-- Blue DFA masthead, official seal, serif agency identity, and Bagong Pilipinas logo.
-- Centered Office of Consular Affairs / Passport Appointment System heading.
+- The original six menu labels in a clean white navigation bar.
+- Deep-blue DFA masthead, official seal, updated agency typography, and Bagong Pilipinas logo.
+- Familiar Office of Consular Affairs / Passport Appointment System identity with clearer heading hierarchy.
 - Four familiar blue-icon service shortcuts.
 - Important travel advisory, Philippine contact information, and agency footer.
 
@@ -33,6 +33,10 @@ npm.cmd run check
 - Individual/group preparation flow with acknowledgment, office selection, back navigation, and official booking handoff.
 - Searchable selected-office directory and searchable FAQs with empty states.
 - Local logo assets and system fonts; no third-party requests during normal page use.
+
+## Modern visual design
+
+The presentation uses a compact agency header, light page backgrounds, a prominent blue booking card, consistent icon containers, refined spacing, and rounded content panels. Forms, search results, FAQs, contact cards, and dialogs share the same visual system. Mobile layouts adapt to narrow screens, and the display preferences, focus indicators, form validation, and existing service routes remain available. `dist/modern.css` contains these presentation changes, including high-contrast, forced-color, and reduced-motion adaptations.
 
 ## Limitations
 
@@ -49,7 +53,7 @@ There is no DFA backend integration, live appointment inventory, identity collec
 - Standard, Large, and Extra large text settings, plus optional higher contrast and a reset control.
 - Responsive grids, narrow-screen layouts, system high-contrast support, and reduced-motion support.
 
-`checks/accessibility.mjs` verifies preference behavior, restoration/reset, unavailable storage handling, dialog focus restoration, and seven authored palette pairs. `checks/verify.mjs` includes form error relationships and navigation focus. These checks are not a full WCAG audit: browser rendering, zoom/reflow, screen-reader behavior, and actual keyboard use still require manual verification. Browser automation is unavailable in this environment.
+`checks/accessibility.mjs` verifies preference behavior, restoration/reset, unavailable storage handling, dialog focus restoration, and eleven authored palette pairs, including the modern service cards and masthead. `checks/verify.mjs` includes form error relationships and navigation focus. These checks are not a full WCAG audit: browser rendering, zoom/reflow, screen-reader behavior, and actual keyboard use still require manual verification. Browser automation is unavailable in this environment.
 
 Implementation guidance: [W3C contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [target sizes](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [error identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html), and [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
 
