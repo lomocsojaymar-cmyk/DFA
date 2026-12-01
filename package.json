@@ -1,0 +1,7 @@
+{
+  "name": "passport-philippines-redesign",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Independent, accessible redesign of the Philippine passport experience",
+  "scripts": { "start": "node server.mjs", "check": "node --check dist/app.js" }
+}
