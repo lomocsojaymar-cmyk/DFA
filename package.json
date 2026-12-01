@@ -3,5 +3,5 @@
   "private": true,
   "version": "1.0.0",
   "description": "Independent, accessible redesign of the Philippine passport experience",
-  "scripts": { "start": "node server.mjs", "check": "node --check dist/app.js && node checks/verify.mjs" }
+  "scripts": { "start": "node server.mjs", "check": "node --check dist/app.js && node --check dist/display-options.js && node checks/verify.mjs && node checks/accessibility.mjs" }
 }

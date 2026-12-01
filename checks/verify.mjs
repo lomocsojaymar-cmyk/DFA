@@ -5,8 +5,9 @@ import vm from 'node:vm';
 
 // Dependency-free rendering and interaction checks. These do not replace browser QA.
 const elements = new Map();
+let focusedElement = '';
 function element(selector) {
-  if (!elements.has(selector)) elements.set(selector, { innerHTML:'', value:'', textContent:'', disabled:false, listeners:{}, dataset:{}, style:{}, classList:{ add(){}, remove(){}, contains(){return false;}, toggle(){return true;} }, addEventListener(name, fn){this.listeners[name]=fn;}, setAttribute(){}, removeAttribute(){}, focus(){}, click(){}, showModal(){}, close(){} });
+  if (!elements.has(selector)) elements.set(selector, { innerHTML:'', value:'', textContent:'', disabled:false, listeners:{}, dataset:{}, style:{}, classList:{ add(){}, remove(){}, contains(){return false;}, toggle(){return true;} }, addEventListener(name, fn){this.listeners[name]=fn;}, setAttribute(){}, removeAttribute(){}, focus(){focusedElement=selector;}, click(){}, showModal(){}, close(){} });
   return elements.get(selector);
 }
 let downloadBlob;
@@ -39,8 +40,15 @@ main.listeners.click({target:{closest(selector){return selector==='[data-booking
 assert.equal(run('state.step'),2); assert.match(main.innerHTML,/Group appointment/);
 main.listeners.submit({target:{id:'office-form',reportValidity(){return true;}},preventDefault(){}});
 assert.equal(run('state.step'),2,'No office means no progression');
+assert.match(main.innerHTML,/There is a problem/);
+assert.match(main.innerHTML,/id="booking-region" required aria-invalid="true"/);
+assert.match(main.innerHTML,/aria-describedby="region-help region-error"/);
+assert.equal(focusedElement,'#booking-errors','Validation focuses the error summary');
 main.listeners.change({target:{id:'booking-region',value:'visayas',matches(){return false;}}});
 assert.match(main.innerHTML,/<option value="cebu"/); assert.doesNotMatch(main.innerHTML,/<option value="davao"/);
+main.listeners.submit({target:{id:'office-form'},preventDefault(){}});
+assert.match(main.innerHTML,/id="booking-office" required aria-invalid="true"/);
+assert.match(main.innerHTML,/aria-describedby="office-help office-error"/);
 main.listeners.change({target:{id:'booking-office',value:'cebu',matches(){return false;}}});
 main.listeners.submit({target:{id:'office-form',reportValidity(){return true;}},preventDefault(){}});
 assert.equal(run('state.step'),3); assert.match(main.innerHTML,/No appointment has been reserved/); assert.match(main.innerHTML,/DFA Cebu/);
@@ -55,9 +63,14 @@ for (const kind of ['new','renewal','minor']) {
   assert.match(element('#check-count').textContent,/1 of 5/);
   run('downloadChecklist()'); const downloaded=await downloadBlob.text();
   assert.match(downloaded,/\[x\]/); assert.match(downloaded,/Current requirements: https:/);
+  assert.equal(element('#action-status').textContent,'Checklist download started.');
   outputs.push(main.innerHTML);
 }
 context.location.hash='#does-not-exist';run('renderRoute(false)');assert.match(main.innerHTML,/Page not found/);
+context.location.hash='#requirements';run('renderRoute()');assert.equal(focusedElement,'#page-title');
+let skipPrevented=false;element('.skip-link').listeners.click({preventDefault(){skipPrevented=true;}});
+assert.ok(skipPrevented);assert.equal(context.location.hash,'#requirements');assert.equal(focusedElement,'#page-title');
+run('renderRoute(false)');assert.match(main.innerHTML,/Passport application preparation/);
 
 const shell = readFileSync('dist/index.html','utf8');
 for (const [,asset] of shell.matchAll(/(?:src|href)="([^"#]+\.(?:png|svg|css|js))"/g)) assert.ok(existsSync(resolve('dist',asset)),asset);

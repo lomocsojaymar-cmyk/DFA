@@ -36,7 +36,22 @@ npm.cmd run check
 
 ## Limitations
 
-There is no DFA backend integration, live appointment inventory, identity collection, or payment processing. Actual applications, appointment lookup, and payments happen on the official DFA site. Checklists are planning aids, not exhaustive document requirement lists. State remains in page memory and resets on reload.
+There is no DFA backend integration, live appointment inventory, identity collection, or payment processing. Actual applications, appointment lookup, and payments happen on the official DFA site. Checklists are planning aids, not exhaustive document requirement lists. Application preparation state remains in page memory and resets on reload. Only text-size and contrast preferences are saved in local storage; the Display options dialog can reset them. Denied or corrupted browser storage does not prevent using the controls.
+
+## Accessibility improvements
+
+- Readable default text, clearer service-card boundaries, and stronger form borders.
+- Primary blue/white button contrast measures 5.75:1. Authored foreground/background palette pairs are checked numerically.
+- Main buttons, standalone footer links, and display controls have a minimum 44px height; form fields have a minimum 48px height.
+- Two-color keyboard focus indicators, heading focus on navigation, and a skip link that preserves the current application view.
+- Error summaries receive focus and identify missing fields; each invalid field is connected to its explanatory text.
+- Semantic step lists, announced search/checklist progress, download feedback, and descriptions for links that open a new tab.
+- Standard, Large, and Extra large text settings, plus optional higher contrast and a reset control.
+- Responsive grids, narrow-screen layouts, system high-contrast support, and reduced-motion support.
+
+`checks/accessibility.mjs` verifies preference behavior, restoration/reset, unavailable storage handling, dialog focus restoration, and seven authored palette pairs. `checks/verify.mjs` includes form error relationships and navigation focus. These checks are not a full WCAG audit: browser rendering, zoom/reflow, screen-reader behavior, and actual keyboard use still require manual verification. Browser automation is unavailable in this environment.
+
+Implementation guidance: [W3C contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [target sizes](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [error identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html), and [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
 
 The original site blocked direct automated page access. Its content was reviewed through indexed official pages and its familiar layout through public reference screenshots. Automated rendering/interaction checks and local HTTP checks passed. Live browser visual testing was unavailable in this environment; an exact pixel match is not claimed.
 
