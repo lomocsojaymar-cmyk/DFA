@@ -1,28 +1,46 @@
-# Passport Philippines — Reimagined
+﻿# Passport Appointment System — Improved Prototype
 
-An independent, responsive redesign inspired by https://www.passport.gov.ph/. It is not affiliated with DFA and does not process applications or payments.
+A close visual recreation of passport.gov.ph with targeted usability improvements. This independent project is not an official DFA service.
 
 ## Run locally
 
-Requires Node.js. No dependencies or build step.
+Requires Node.js; no dependencies or build step.
 
-```sh
-npm start
+```powershell
+node server.mjs
 ```
 
-Open http://127.0.0.1:4173. Run `npm run check` for JavaScript syntax validation.
+Open http://127.0.0.1:4173.
 
-## Features
+```powershell
+npm.cmd run check
+```
 
-- Responsive home page with custom CSS/SVG passport illustration.
-- Application-specific preparation checklists, progress, and text download.
-- Searchable selected-office directory with region filtering and empty states.
-- Accessible dialogs, keyboard navigation, mobile menu, reduced-motion support, FAQs.
-- Verified official DFA links for appointments, appointment management, requirements, and offices.
+## Familiar design retained
 
-Checklist selections remain in page memory. No identity or payment data is collected. Google Fonts is the only external presentation dependency; system fonts provide a fallback.
+- Gray navigation with the original six menu labels.
+- Blue DFA masthead, official seal, serif agency identity, and Bagong Pilipinas logo.
+- Centered Office of Consular Affairs / Passport Appointment System heading.
+- Four familiar blue-icon service shortcuts.
+- Important travel advisory, Philippine contact information, and agency footer.
 
-## Source references
+## Improvements
+
+- Responsive navigation and two-column mobile service shortcuts.
+- Readable text, keyboard focus, labeled controls, accessible dialogs, and reduced-motion support.
+- Eight navigable views, including requirements, appointment preparation, appointment management, office search, FAQs, payment guidance, and advisories.
+- Separate new, renewal, and minor preparation checklists with progress, download, and print.
+- Individual/group preparation flow with acknowledgment, office selection, back navigation, and official booking handoff.
+- Searchable selected-office directory and searchable FAQs with empty states.
+- Local logo assets and system fonts; no third-party requests during normal page use.
+
+## Limitations
+
+There is no DFA backend integration, live appointment inventory, identity collection, or payment processing. Actual applications, appointment lookup, and payments happen on the official DFA site. Checklists are planning aids, not exhaustive document requirement lists. State remains in page memory and resets on reload.
+
+The original site blocked direct automated page access. Its content was reviewed through indexed official pages and its familiar layout through public reference screenshots. Automated rendering/interaction checks and local HTTP checks passed. Live browser visual testing was unavailable in this environment; an exact pixel match is not claimed.
+
+## Sources and assets
 
 Reviewed 1 December 2026:
 
@@ -30,7 +48,12 @@ Reviewed 1 December 2026:
 - https://www.passport.gov.ph/appointment
 - https://www.passport.gov.ph/appointment/view
 - https://www.passport.gov.ph/sites/site
+- https://consular.dfa.gov.ph/services/passport/requirements
+- https://consular.dfa.gov.ph/advisories
+- Reference screenshots: https://dfacalendar.netpinoy.com/guides/passport-appointment-booking and https://psahelpline.ph/blogs/passport-application-and-renewal-the-ultimate-guide
+- DFA seal: https://commons.wikimedia.org/wiki/File:Seal_of_the_Department_of_Foreign_Affairs_of_the_Philippines.svg
+- Bagong Pilipinas logo: https://commons.wikimedia.org/wiki/File:Bagong_Pilipinas_logo.png
 
-The requirements page returned a restricted response during research; checklist content is intentionally preparatory rather than an authoritative document checklist. Users are directed to DFA for complete requirements. Office addresses are a selected set from the official homepage. This concept has no live appointment availability or DFA backend integration.
+Government logos are reproduced as reference-service identification in a clearly labeled independent prototype. Wikimedia Commons identifies these government works as public domain under Philippine law.
 
-Static assets are in `dist/`; hosting configuration is in `.openai/hosting.json`.
+`dist/` contains the static website. `checks/verify.mjs` verifies rendered routes, assets, filters, appointment preparation transitions, and checklist downloads without external dependencies. `.openai/hosting.json` retains the existing private Site identity.
